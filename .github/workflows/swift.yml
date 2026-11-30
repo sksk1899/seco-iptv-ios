@@ -1,0 +1,39 @@
+
+name: SECO IPTV iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Kaynak kodlarını indir
+        uses: actions/checkout@v4
+
+      - name: XcodeGen kur
+        run: brew install xcodegen
+
+      - name: Xcode projesini oluştur
+        run: xcodegen generate --spec project.yml
+        working-directory: SECOIPTV
+
+      - name: iPhone simülatörü için derle
+        run: |
+          xcodebuild \
+            -project SECOIPTV/SECOIPTV.xcodeproj \
+            -scheme SECOIPTV \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Derleme dosyasını sakla
+        uses: actions/upload-artifact@v4
+        with:
+          name: SECO-IPTV-iOS-Simulator
+          path: build/Build/Products/Debug-iphonesimulator/SECOIPTV.app
