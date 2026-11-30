@@ -1,0 +1,25 @@
+name: SECOIPTV
+options:
+  bundleIdPrefix: com.seco
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  SECOIPTV:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Core
+      - path: Views
+      - path: Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.seco.iptv
+        INFOPLIST_KEY_CFBundleDisplayName: SECO IPTV
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: 5.9
